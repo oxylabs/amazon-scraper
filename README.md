@@ -112,7 +112,7 @@ In case the code doesn't work or your project is of bigger scale, please refer t
 
 Alternatively, you can use Oxylabs Amazon Scraper API (part of [Web API](https://oxylabs.io/products/web-api/scrape/ecommerce/amazon?utm_source=github&utm_medium=referral&utm_content=amazon-scraper&groupid=877)) to get publicly-available data from any page on Amazon (pricing, product information, etc.) with simple API requests.
 
-This all-in-one solution is designed to handle Amazon's automated request management systems via fast-adapting infrastructure, which automates proxy rotation, web access management, and parsing to get real-time structured data. To start scraping any public website at scale, create a free account and claim $5 welcome credit [here](https://dashboard.oxylabs.io/).
+This all-in-one solution is designed to handle Amazon's automated request management systems via fast-adapting infrastructure, which automates proxy rotation, web access management, and parsing to get real-time structured data. To start scraping any public website at scale, create an account [here](https://dashboard.oxylabs.io/). To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
 
 Each Amazon target has its own endpoint under `https://webapi.oxylabs.io/v1/scrape/amazon`. Send your API key in the `Authorization` header, put the ASIN, search term or URL in the payload, and set `output` to `["json"]` to get parsed fields instead of raw HTML. Every endpoint works in sync, async and batch modes.
 
