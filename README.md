@@ -1,4 +1,4 @@
-[![Amazon_scraper](https://github.com/oxylabs/amazon-scraper/blob/main/1-Amazon-Scraper.png)](https://oxylabs.io/products/web-api/scrape?utm_source=github&utm_medium=referral&utm_content=amazon-scraper&utm_campaign=banner&groupid=877) 
+[![Amazon_scraper](https://raw.githubusercontent.com/oxylabs/amazon-scraper/main/1-Amazon-Scraper.png)](https://oxylabs.io/products/web-api/scrape?utm_source=github&utm_medium=referral&utm_content=amazon-scraper&utm_campaign=banner&groupid=877) 
 
 <p align="left">
   <a href="https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=amazon-scraper&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
