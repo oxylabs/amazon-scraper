@@ -14,10 +14,8 @@ pydantic = "^2.7.4"
 click = "^8.1.7"
 pandas = "^2.2.2"
 selenium = "^4.22.0"
-webdriver-manager = "^4.0.1"
 pydantic-settings = "^2.3.4"
-selenium-wire = "^5.1.0"
-blinker="<1.8.0"
+selenium-netwire = "^0.2.1"
 
 
 [build-system]
