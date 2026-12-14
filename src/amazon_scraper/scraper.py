@@ -8,20 +8,17 @@ import time
 from enum import Enum
 from typing import List
 
+from netwire import Request, webdriver
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webelement import WebElement
-from seleniumwire import webdriver
-from seleniumwire.request import Request
-from webdriver_manager.chrome import ChromeDriverManager
 
 from amazon_scraper.models import Product
 
 
-logging.getLogger("WDM").setLevel(logging.ERROR)
-logging.getLogger("seleniumwire").setLevel(logging.ERROR)
+logging.getLogger("netwire").setLevel(logging.ERROR)
 
 
 class DriverInitializationError(BaseException):
@@ -38,8 +35,8 @@ class MissingProductDataError(BaseException):
 
 class ProductXPath(str, Enum):
     PRODUCTS = "//div[@data-component-type='s-search-result']"
-    TITLE = ".//h2/a/span"
-    URL = ".//h2/a"
+    TITLE = ".//h2//span"
+    URL = ".//h2/a | .//a[h2]"
     PRICE_WHOLE = ".//span[@class='a-price']//span[@class='a-price-whole']"
     PRICE_FRACTIONAL = ".//span[@class='a-price']//span[@class='a-price-fraction']"
     IMAGE_URL = ".//img"
@@ -57,13 +54,12 @@ class AmazonScraper:
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
             "Connection": "keep-alive",
             "Referer": "https://www.amazon.com/",
-            "Host": "www.amazon.com",
-            "TE": "Trailers",
         }
 
     def _add_headers_to_request(self, request: Request) -> None:
         """Intercepts selenium requests to add headers"""
         for key, value in self._headers.items():
+            del request.headers[key]
             request.headers[key] = value
 
     def _init_chrome_driver(self) -> webdriver.Chrome:
@@ -72,7 +68,7 @@ class AmazonScraper:
         chrome_options.add_argument("--headless")
         chrome_options.add_argument("--no-sandbox")
         chrome_options.add_argument("--disable-dev-shm-usage")
-        service = Service(ChromeDriverManager().install())
+        service = Service()
         driver = webdriver.Chrome(service=service, options=chrome_options)
         driver.request_interceptor = self._add_headers_to_request
         return driver
